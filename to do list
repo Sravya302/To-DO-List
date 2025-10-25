@@ -1,0 +1,65 @@
+# Simple To-Do List App
+
+# List to store tasks
+tasks = []
+
+def show_menu():
+    print("\n===== TO-DO LIST MENU =====")
+    print("1. View Tasks")
+    print("2. Add Task")
+    print("3. Remove Task")
+    print("4. Clear All Tasks")
+    print("5. Exit")
+
+def view_tasks():
+    if not tasks:
+        print("\nNo tasks yet! 🎉")
+    else:
+        print("\nYour Tasks:")
+        for i, task in enumerate(tasks, start=1):
+            print(f"{i}. {task}")
+
+def add_task():
+    task = input("\nEnter a new task: ").strip()
+    if task:
+        tasks.append(task)
+        print(f"✅ '{task}' added to the list.")
+    else:
+        print("⚠️ Task cannot be empty!")
+
+def remove_task():
+    view_tasks()
+    if tasks:
+        try:
+            task_num = int(input("\nEnter the task number to remove: "))
+            removed = tasks.pop(task_num - 1)
+            print(f"🗑️ '{removed}' removed from the list.")
+        except (ValueError, IndexError):
+            print("⚠️ Invalid task number!")
+
+def clear_tasks():
+    confirm = input("Are you sure you want to clear all tasks? (y/n): ")
+    if confirm.lower() == 'y':
+        tasks.clear()
+        print("🧹 All tasks cleared!")
+    else:
+        print("❎ Cancelled.")
+
+# Main loop
+while True:
+    show_menu()
+    choice = input("Choose an option (1-5): ")
+
+    if choice == '1':
+        view_tasks()
+    elif choice == '2':
+        add_task()
+    elif choice == '3':
+        remove_task()
+    elif choice == '4':
+        clear_tasks()
+    elif choice == '5':
+        print("👋 Goodbye! Have a productive day!")
+        break
+    else:
+        print("⚠️ Invalid choice! Please enter 1–5.")
